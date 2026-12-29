@@ -45,7 +45,7 @@ export default function DashboardPage() {
             <div className="nav-label">{group.label}</div>
             {group.items.map((item) => {
               const Icon = item.icon;
-              return <div className={item.active ? "nav-item active" : "nav-item"} key={item.name}><Icon size={16} />{item.name}</div>;
+              return <div className={("active" in item && item.active) ? "nav-item active" : "nav-item"} key={item.name}><Icon size={16} />{item.name}</div>;
             })}
           </div>
         ))}
