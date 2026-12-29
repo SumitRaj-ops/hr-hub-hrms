@@ -1,3 +1,4 @@
+import { signOutUser } from "@/app/auth/sign-in/signout-action";
 import {
   LayoutDashboard, Users, CalendarCheck, CalendarDays, Wallet,
   Laptop, Target, Files, Sparkles, Bell, Settings, Clock3,
