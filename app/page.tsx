@@ -57,7 +57,7 @@ export default function DashboardPage() {
       <section className="main-area">
         <header className="topbar">
           <div className="topbar-title">Human Resources / <strong>Dashboard</strong></div>
-          <div className="profile"><div className="avatar">HR</div><span>HR Administrator</span></div>
+          <div className="profile"><div className="avatar">HR</div><span>HR Workspace</span><form action={signOutUser}><button className="signout-button" type="submit">Sign out</button></form></div>
         </header>
 
         <div className="content">
