@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { signOutUser } from "@/app/auth/sign-in/signout-action";
+import { requireHrmsIdentity } from "@/lib/auth/authorization";
 import {
   LayoutDashboard, Users, CalendarCheck, CalendarDays, Wallet,
   Laptop, Target, Files, Sparkles, Bell, Settings, Clock3,
@@ -59,13 +60,13 @@ export default function DashboardPage() {
       <section className="main-area">
         <header className="topbar">
           <div className="topbar-title">Human Resources / <strong>Dashboard</strong></div>
-          <div className="profile"><div className="avatar">HR</div><span>HR Workspace</span><form action={signOutUser}><button className="signout-button" type="submit">Sign out</button></form></div>
+          <div className="profile"><div className="avatar">{identity.name.slice(0, 2).toUpperCase()}</div><span>{identity.name} · {identity.roleName}</span><form action={signOutUser}><button className="signout-button" type="submit">Sign out</button></form></div>
         </header>
 
         <div className="content">
           <div className="page-heading">
-            <div><div className="eyebrow">HR HUB WORKSPACE</div><h1>Dashboard Overview</h1><p>Welcome to your HR workspace. Your system foundation is ready to build.</p></div>
-            <div className="date-chip">Setup phase · Database not connected</div>
+            <div><div className="eyebrow">HR HUB WORKSPACE</div><h1>Dashboard Overview</h1><p>Welcome, {identity.name}. Your secure HR workspace is active.</p></div>
+            <div className="date-chip">Signed in · {identity.roleKey}</div>
           </div>
 
           <div className="stats-grid">
@@ -79,8 +80,8 @@ export default function DashboardPage() {
             <section className="panel">
               <div className="panel-heading"><h2>Workspace Activity</h2><span>Coming soon</span></div>
               <div className="activity-row"><div className="activity-dot">01</div><div><div className="activity-name">Project foundation created</div><div className="activity-meta">HR HUB application structure</div></div><div className="activity-time">Setup</div></div>
-              <div className="activity-row"><div className="activity-dot">02</div><div><div className="activity-name">Database connection pending</div><div className="activity-meta">Neon PostgreSQL integration</div></div><div className="activity-time">Next</div></div>
-              <div className="activity-row"><div className="activity-dot">03</div><div><div className="activity-name">Authentication pending</div><div className="activity-meta">Secure administrator sign-in</div></div><div className="activity-time">Planned</div></div>
+              <div className="activity-row"><div className="activity-dot">02</div><div><div className="activity-name">Admin identity verified</div><div className="activity-meta">{identity.email} · {identity.roleName}</div></div><div className="activity-time">Next</div></div>
+              <div className="activity-row"><div className="activity-dot">03</div><div><div className="activity-name">Role-based access guard enabled</div><div className="activity-meta">Active HRMS profile required for dashboard access</div></div><div className="activity-time">Planned</div></div>
             </section>
             <section className="panel">
               <div className="panel-heading"><h2>Quick Actions</h2><span>Setup</span></div>
