@@ -135,3 +135,10 @@ a { color: inherit; text-decoration: none; }
 .auth-footer { display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: 27px; padding-top: 18px; border-top: 1px solid #eef1f5; color: #8a96a8; font-size: 10px; }
 .auth-copyright { margin-top: 20px; color: #9aa4b3; font-size: 10px; }
 .signout-button { border: 1px solid var(--line); background: #fff; color: #64748b; border-radius: 8px; padding: 8px 11px; font-size: 11px; cursor: pointer; }
+
+/* HR Hub Services brand logo */
+.brand { gap: 9px; padding-left: 4px; }
+.brand img { width: 62px; height: 62px; object-fit: contain; }
+.brand-name { color: #102d63; font-size: 15px; }
+.auth-brand { justify-content: center; }
+.auth-brand-image { width: 118px; height: 118px; object-fit: contain; }
