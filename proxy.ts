@@ -1,8 +1,10 @@
-import { auth } from "@/lib/auth/server";
+import { NextResponse, type NextRequest } from "next/server";
 
-export default auth.middleware({
-  loginUrl: "/auth/sign-in"
-});
+// Authentication is enforced by server-side page/API guards.
+// Avoid a second proxy-level session check that can reject a valid Neon Auth cookie.
+export function proxy(_request: NextRequest) {
+  return NextResponse.next();
+}
 
 export const config = {
   matcher: [
