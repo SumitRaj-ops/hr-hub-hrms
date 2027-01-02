@@ -1,11 +1,12 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { authClient } from "@/lib/auth/client";
 
 export default function ForgotPasswordPage() {
-  const [email, setEmail] = useState("adminhrhub@gmail.com");
+  const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -31,7 +32,7 @@ export default function ForgotPasswordPage() {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <div className="auth-brand"><div className="auth-logo">H</div><div><strong>HR HUB</strong><span>PEOPLE MANAGEMENT</span></div></div>
+        <div className="auth-brand"><Image className="auth-brand-image" src="/hr-hub-logo.svg" alt="HR Hub Services" width={112} height={112} priority /></div>
         <div className="auth-intro"><p className="auth-eyebrow">ACCOUNT RECOVERY</p><h1>Set your password</h1><p>Admin account ke email par secure reset link bhejein.</p></div>
         <form className="auth-form" onSubmit={submit}>
           <label htmlFor="email">Admin email</label>
