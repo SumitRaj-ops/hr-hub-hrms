@@ -32,12 +32,9 @@ export async function GET() {
             LIMIT 1
           `
         : [];
-      return NextResponse.json({
-        ok: false,
-        reason: emailRows.length > 0
-          ? "profile_email_matches_but_auth_id_differs"
-          : "active_hrms_profile_missing"
-      }, { status: 403 });
+      if (emailRows.length === 0) {
+        return NextResponse.json({ ok: false, reason: "active_hrms_profile_missing" }, { status: 403 });
+      }
     }
 
     return NextResponse.json({ ok: true, reason: "session_and_profile_valid" });
