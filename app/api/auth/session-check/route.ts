@@ -23,7 +23,21 @@ export async function GET() {
     `;
 
     if (rows.length === 0) {
-      return NextResponse.json({ ok: false, reason: "active_hrms_profile_missing" }, { status: 403 });
+      const emailRows = session?.user?.email
+        ? await sql`
+            SELECT 1
+            FROM public.hrms_user_profiles
+            WHERE lower(email) = lower(${session.user.email})
+              AND account_status = 'active'
+            LIMIT 1
+          `
+        : [];
+      return NextResponse.json({
+        ok: false,
+        reason: emailRows.length > 0
+          ? "profile_email_matches_but_auth_id_differs"
+          : "active_hrms_profile_missing"
+      }, { status: 403 });
     }
 
     return NextResponse.json({ ok: true, reason: "session_and_profile_valid" });
