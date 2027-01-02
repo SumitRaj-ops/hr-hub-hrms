@@ -26,8 +26,15 @@ export default function SignInForm() {
         return;
       }
 
-      // A full navigation makes the newly issued same-origin session cookie
-      // available to the protected server-rendered dashboard.
+      // Confirm the browser can read the session before navigating to the
+      // server-protected dashboard. This distinguishes a missing cookie from
+      // a server-side session/profile lookup problem.
+      const sessionResult = await authClient.getSession();
+      if (!sessionResult.data?.user) {
+        setError("Login API successful, lekin browser session cookie nahi mil rahi. Cookies allow karke dobara koshish karein.");
+        return;
+      }
+
       window.location.assign("/");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Login nahi ho saka. Dobara koshish karein.");
