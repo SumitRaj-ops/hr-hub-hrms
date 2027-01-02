@@ -22,8 +22,12 @@ export async function getCurrentHrmsIdentity(): Promise<HrmsIdentity | null> {
            r.role_key, r.role_name
     FROM public.hrms_user_profiles p
     JOIN public.hrms_roles r ON r.id = p.role_id
-    WHERE p.auth_user_id = ${user.id}
+    WHERE (
+        p.auth_user_id = ${user.id}
+        OR lower(p.email) = lower(${user.email ?? ""})
+      )
       AND p.account_status = 'active'
+    ORDER BY CASE WHEN p.auth_user_id = ${user.id} THEN 0 ELSE 1 END
     LIMIT 1
   `;
 
