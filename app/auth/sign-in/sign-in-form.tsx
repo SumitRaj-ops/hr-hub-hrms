@@ -2,11 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
 
 export default function SignInForm() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -29,7 +27,7 @@ export default function SignInForm() {
       }
 
       // A full navigation makes the newly issued same-origin session cookie
-      // available to the protected server-rendered dashboard and proxy.
+      // available to the protected server-rendered dashboard.
       window.location.assign("/");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Login nahi ho saka. Dobara koshish karein.");
