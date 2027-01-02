@@ -34,7 +34,8 @@ const modules = [
   ["10", "ESS & HR Workspace", "Approvals, reports and updates", Bell]
 ] as const;
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const identity = await requireHrmsIdentity();
   return (
     <main className="dashboard-shell">
       <aside className="sidebar">
