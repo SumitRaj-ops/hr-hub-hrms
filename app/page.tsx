@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { signOutUser } from "@/app/auth/sign-in/signout-action";
 import {
   LayoutDashboard, Users, CalendarCheck, CalendarDays, Wallet,
@@ -37,8 +38,8 @@ export default function DashboardPage() {
     <main className="dashboard-shell">
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-mark">H</div>
-          <div><div className="brand-name">HR HUB</div><div className="brand-sub">PEOPLE MANAGEMENT</div></div>
+          <Image src="/hr-hub-logo.svg" alt="HR Hub Services" width={66} height={66} priority />
+          <div><div className="brand-name">HR HUB SERVICES</div><div className="brand-sub">HUMAN RESOURCE</div></div>
         </div>
         {navigation.map((group) => (
           <div key={group.label}>
