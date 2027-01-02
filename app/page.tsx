@@ -1,7 +1,5 @@
 import Image from "next/image";
-
-// The dashboard reads the request session cookie and must never be statically rendered.
-export const dynamic = "force-dynamic";
+import { Suspense } from "react";
 import { signOutUser } from "@/app/auth/sign-in/signout-action";
 import { requireHrmsIdentity } from "@/lib/auth/authorization";
 import {
@@ -37,8 +35,11 @@ const modules = [
   ["10", "ESS & HR Workspace", "Approvals, reports and updates", Bell]
 ] as const;
 
-export default async function DashboardPage() {
+// Keep cookie-dependent session reads inside Suspense, as required by the Neon
+// Next.js server SDK's request-time rendering pattern.
+async function DashboardContent() {
   const identity = await requireHrmsIdentity();
+
   return (
     <main className="dashboard-shell">
       <aside className="sidebar">
@@ -107,5 +108,13 @@ export default async function DashboardPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={<main className="auth-page"><p>Checking secure session…</p></main>}>
+      <DashboardContent />
+    </Suspense>
   );
 }
