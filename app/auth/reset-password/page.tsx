@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, Suspense, useState } from "react";
+import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { authClient } from "@/lib/auth/client";
@@ -36,7 +37,7 @@ function ResetPasswordForm() {
 
   return (
     <section className="auth-card">
-      <div className="auth-brand"><div className="auth-logo">H</div><div><strong>HR HUB</strong><span>PEOPLE MANAGEMENT</span></div></div>
+      <div className="auth-brand"><Image className="auth-brand-image" src="/hr-hub-logo.svg" alt="HR Hub Services" width={112} height={112} priority /></div>
       <div className="auth-intro"><p className="auth-eyebrow">SECURE ACCOUNT</p><h1>Create new password</h1><p>Apne admin account ke liye naya password set karein.</p></div>
       <form className="auth-form" onSubmit={submit}>
         <label htmlFor="password">New password</label>
