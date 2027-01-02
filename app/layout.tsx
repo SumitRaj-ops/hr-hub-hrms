@@ -3,7 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "HR HUB | Human Resource Management",
-  description: "HR HUB single-company human resource management system."
+  description: "HR Hub Services — single-company human resource management system.",
+  icons: { icon: "/hr-hub-logo.svg" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
