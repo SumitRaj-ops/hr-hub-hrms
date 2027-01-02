@@ -35,6 +35,25 @@ export default function SignInForm() {
         return;
       }
 
+      const serverCheck = await fetch("/api/auth/session-check", {
+        method: "GET",
+        cache: "no-store",
+        credentials: "same-origin"
+      });
+      const serverResult = await serverCheck.json().catch(() => null);
+
+      if (!serverCheck.ok || !serverResult?.ok) {
+        const reason = serverResult?.reason;
+        if (reason === "server_session_missing") {
+          setError("Browser mein login hua, lekin server ko secure session cookie nahi mili. Browser cookies/site data allow karke dobara try karein.");
+        } else if (reason === "active_hrms_profile_missing") {
+          setError("Login successful hai, lekin is account ka active HRMS profile link nahi mila. Admin profile mapping check karni hogi.");
+        } else {
+          setError("Login successful hai, lekin server session verify nahi kar saka. Dobara try karein.");
+        }
+        return;
+      }
+
       window.location.assign("/");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Login nahi ho saka. Dobara koshish karein.");
