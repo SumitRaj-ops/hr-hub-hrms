@@ -1,4 +1,7 @@
 import Image from "next/image";
+
+// The dashboard reads the request session cookie and must never be statically rendered.
+export const dynamic = "force-dynamic";
 import { signOutUser } from "@/app/auth/sign-in/signout-action";
 import { requireHrmsIdentity } from "@/lib/auth/authorization";
 import {
